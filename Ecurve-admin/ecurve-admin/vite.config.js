@@ -3,6 +3,10 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  base: "/admin/",
+  base: "/erp/admin/",
   plugins: [react(), tailwindcss()],
+  build: {
+    outDir: "../../deploy/erp/admin",
+    emptyOutDir: true,
+  },
 });

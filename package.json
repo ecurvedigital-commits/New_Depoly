@@ -1,0 +1,14 @@
+{
+  "name": "ecurve-unified-deployment",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "install:all": "node scripts/install-all.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
