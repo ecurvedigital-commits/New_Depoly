@@ -15,10 +15,15 @@ const apps = [
 for (const app of apps) {
   console.log(`\n==> Installing dependencies for ${app.name}...`);
   const hasLockfile = fs.existsSync(path.join(app.dir, "package-lock.json"));
-  const cmd = hasLockfile
-    ? "npm ci --no-audit --no-fund"
-    : "npm install --no-audit --no-fund";
-  execSync(cmd, { cwd: app.dir, stdio: "inherit" });
+  if (hasLockfile) {
+    try {
+      execSync("npm ci --no-audit --no-fund", { cwd: app.dir, stdio: "inherit" });
+      continue;
+    } catch {
+      console.log(`\n==> npm ci failed for ${app.name}; falling back to npm install...`);
+    }
+  }
+  execSync("npm install --no-audit --no-fund", { cwd: app.dir, stdio: "inherit" });
 }
 
 console.log("\nAll application dependencies installed successfully.");
